@@ -55,8 +55,8 @@ These persistence / data access methods need a definition for the security analy
 
 | Library name             | namespace or class               | promoted in AIP since V. |promoted in .Net Analyzer since V. |
 | -------------------------|:-------------------------------- |:------------------------ |:--------------------------------- |
-| Oracle ODP.NET           |                                  | 8.3.31                   | 1.4.10-funcrel                    |
-| Oracle ODP.NET           |                                  | 8.3.31                   | 1.4.10-funcrel                    |
+| Oracle ODP.NET (Managed)   | Oracle.ManagedDataAccess.Client.OracleCommand, OracleParameterCollection | 8.3.31 | 1.4.10-funcrel  |
+| Oracle ODP.NET (UnManaged) | Oracle.DataAccess.Client.OracleCommand, OracleDataAdapter                | Not yet| Not yet         |
 
 
 **Upside** (not yet supported) :  
