@@ -25,23 +25,24 @@ This must be used even when the Dataflow Analyzer is not enabled, since .NET Ana
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-When your .NET application uses Dapper ORM for the persistence layer.    
+When your .NET application uses Oracle ODP.NET for the persistence layer.    
 This can be detected with both a reference to a NuGet package in .csproj file:   
-`<PackageReference Include="Dapper" Version="2.0.30" />`  
+`<PackageReference Include="Oracle.ManagedDataAccess.Core" Version="2.19.50" />`  
 and/or   
-`<PackageReference Include="Dapper.Oracle.NetCore" Version="1.0.1" />`  
+`<Reference Include="Oracle.ManagedDataAccess, Version=4.121.2.0, Culture=neutral, PublicKeyToken=89b483f429c47342, processorArchitecture=MSIL">`  
+and/or   
+`<Reference Include="Oracle.DataAccess.Client" />`  
 
 and with the using clause in .cs code file :   
-`using Dapper;`  
-`using Dapper.Oracle;`  
+`Oracle.DataAccess.Client;`  
+`Oracle.ManagedDataAccess.Client;`  
 
    
 How can one notice such a configuration is required ?   
-When a Dapper ORM persistence method is listed in the SecurityAnalysis log in the paragraph `'Method without neither implementation nor definition for the current flaw search:'`:     
-[Dapper]Dapper.SqlMapper.QuerySingle`1([System.Data.Common]System.Data.IDbConnection,[System.Runtime]System.String,[System.Runtime]System.Object,[System.Data.Common]System.Data.IDbTransaction,[System.Runtime]System.Nullable`1,[System.Runtime]System.Nullable`1)   
-[Dapper]Dapper.SqlMapper.Query`1([System.Data.Common]System.Data.IDbConnection,[System.Runtime]System.String,[System.Runtime]System.Object,[System.Data.Common]System.Data.IDbTransaction,[System.Runtime]System.Boolean,[System.Runtime]System.Nullable`1,[System.Runtime]System.Nullable`1)   
-[Dapper]Dapper.SqlMapper.ExecuteReader([System.Data.Common]System.Data.IDbConnection,[System.Runtime]System.String,[System.Runtime]System.Object,[System.Data.Common]System.Data.IDbTransaction,[System.Runtime]System.Nullable`1,[System.Runtime]System.Nullable`1)   
-   
+When a Oracle ODP.NET persistence method is listed in the SecurityAnalysis log in the paragraph `'Method without neither implementation nor definition for the current flaw search:'`:     
+  [Oracle.ManagedDataAccess]Oracle.ManagedDataAccess.Client.OracleCommand.set_BindByName([mscorlib]System.Boolean)   
+  [Oracle.ManagedDataAccess]Oracle.ManagedDataAccess.Client.OracleParameter.+ctor([mscorlib]System.String,[Oracle.ManagedDataAccess]Oracle.ManagedDataAccess.Client.OracleDbType)    
+  [Oracle.ManagedDataAccess]Oracle.ManagedDataAccess.Client.OracleParameter.set_Value([mscorlib]System.Object)    
 (and more...) 
 
 
@@ -54,8 +55,8 @@ These persistence / data access methods need a definition for the security analy
 
 | Library name             | namespace or class               | promoted in AIP since V. |promoted in .Net Analyzer since V. |
 | -------------------------|:-------------------------------- |:------------------------ |:--------------------------------- |
-| Dapper ORM | Dapper.SqlMapper                               | 8.3.31                   |not yet                      |
-| Dapper ORM | Dapper.DynamicParameters                       | 8.3.31                   |not yet                      |
+| Oracle ODP.NET           |                                  | 8.3.31                   | 1.4.10-funcrel                    |
+| Oracle ODP.NET           |                                  | 8.3.31                   | 1.4.10-funcrel                    |
 
 
 **Upside** (not yet supported) :  
@@ -104,24 +105,26 @@ You should define all methods encountered in the dataflow search, unless they wi
 As for any analysis, the following checks must be performed in order to ensure correct results:       
 * Check the logs described below:     
 **SecurityAnalyzer.log**     
-1) Check that the custom blackbox named **`Dapper.ORM.2.1.1`** (version will vary) has been loaded correctly as follow:              
+1) Check that the 2 custom blackbox files named **`Oracle.ManagedDataAccess.2.1.0`** and **`Oracle.UnManagedDataAccess.2.2.1`** (version will vary) has been loaded correctly as follow:              
 
-2020-09-03 08:56:56,403 [1] INFO  Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.dapper.orm.blackboxes.2.1.1\configuration\blackboxes\Dapper.ORM.blackbox.xml    
-2020-09-03 08:56:56,403 [1] INFO  Validating Dapper.ORM.2.1.1    
+2020-09-03 08:56:56,403 [1] INFO  Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.oracle.odp.blackboxes.2.2.1\configuration\blackboxes\Oracle.ODP.ManagedDataAccess.blackbox.xml    
+2020-09-03 08:56:56,403 [1] INFO  Validating Oracle.ManagedDataAccess.2.1.0    
+C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.oracle.odp.blackboxes.2.2.1\configuration\blackboxes\Oracle.ODP.UnManagedDataAccess.blackbox.xml    
+2020-09-03 08:56:56,403 [1] INFO  Validating Oracle.UnManagedDataAccess.2.2.1        
 
-Please note that the .Net Analyzer (as of 1.4.10-funcrel) still produces a WARN message for this loading (with DataflowRunner does not) :    
+Please note that the .Net Analyzer (as of 1.4.10-funcrel) still produces a WARN message for this loading each target method definition (while DataflowRunner does not) :    
 2020-08-21 09:14:44.668322	Warning	MODULMSG ; Job execution	A method overrides that existing method: [cast#lib]Database.write([cast#lib]!!0), several times.      
 
 
 2) Check that the search **!!!Process flaw 7 of 25: SQL injection & Second order SQL injection & SQL injection through API requests (target=Database.write)** has couple of entrypoints (the number of calls to database target methods (sqlexecute, queryXYZ,...). This is the number of flaw searches.     
-**`Tested= 0 entrypoints, Found= 0 flaws`**     (or very low number of targets) would be the sign that either the application does not use Dapper ORM directly, or that the blackbox did not apply correctly.    
+**`Tested= 0 entrypoints, Found= 0 flaws`**     (or very low number of targets) would be the sign that either the application does not use Orale ODP.NET directly, or that the blackbox did not apply correctly.    
 
 
 
 <a name="expect"></a>
 # What results can you expect?
 
-Flaw searches for following QRs will be enabled for .NET applications using Dapper ORM library.     
+Flaw searches for following QRs will be enabled for .NET applications using Oracle ODP.NET library.     
 "Avoid SQL injection vulnerabilities"     
 "Avoid second order SQL injection"     
 "Avoid SQL injection vulnerabilities through API requests"     
@@ -145,8 +148,9 @@ none
 <a name="Limitations"></a>
 # Limitations and potential enhancements
 
+- define additional methods (see comments in blackbox files)
 - methods other than data access should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use on-the-fly algo).    
--  define additional methods (see comments in blackbox file)
+
    
 
 ## Release Notes
@@ -155,5 +159,7 @@ none
 * Initial extension, used on first application in Security PoC   
 
 ## Version 2.2.0 Release Notes
-* Addition of all methods of class XXXXXXXXXXXXXX 
+* Addition of CRUD methods of 3 classes : Oracle.DataAccess.Client.OracleCommand, Oracle.DataAccess.Client.OracleDataAdapter and Oracle.DataAccess.Client.OracleDataReader. Previous release was limited to Oracle.ManagedDataAccess.Client.OracleCommand   
 
+## Version 2.2.1 Release Notes
+* Removal of class Oracle.DataAccess.Client.OracleDataReader   
