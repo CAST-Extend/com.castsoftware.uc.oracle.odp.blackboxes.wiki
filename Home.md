@@ -149,8 +149,9 @@ none
 # Limitations and potential enhancements
 
 - define additional methods (see comments in blackbox files)
-- methods other than data access should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use on-the-fly algo).    
-
+- especially sanitization for the methods of classes Oracle.DataAccess.Client.OracleParameter and/or Oracle.DataAccess.Client.OracleParameterCollection, not yet defined. See [SECANA-66](https://jira.castsoftware.com/browse/SECANA-66). 
+- define also CRUD methods for `Network.readDatabase`, to favor Second order injection set of QRs.   
+- methods other than data access should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use pass-through mode).    
    
 
 ## Release Notes
