@@ -17,6 +17,7 @@ The extension is published under GNU LGPL v3 open source license
    - [List of quality rules](#rules)
 - [Known issues](#KnownIssues)
 - [Limitations and potential enhancements](#Limitations)
+- [Release Notes](#RNs)
 
 <a name="introduction"></a>
 # Introduction 
@@ -153,7 +154,7 @@ none
 - define also CRUD methods for `Network.readDatabase`, to favor Second order injection set of QRs.   
 - methods other than data access should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use pass-through mode).    
    
-
+<a name="RNs"></a>
 ## Release Notes
 
 ## Version 2.1.0 Release Notes
