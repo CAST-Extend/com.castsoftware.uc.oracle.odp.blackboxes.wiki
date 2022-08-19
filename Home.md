@@ -165,3 +165,9 @@ none
 
 ## Version 2.2.1 Release Notes
 * Removal of class Oracle.DataAccess.Client.OracleDataReader   
+
+## Version 2.2.2 Release Notes
+*  Fix issue introduced in version 2.2.1:   
+2022-08-19 17:26:08,939 [1] WARN  Exception while loading blackbox:      
+System.Xml.XmlException: The 'BlackBox' start tag on line 2 position 2 does not match the end tag of 'Methods'. Line 136, position 5.    
+
