@@ -153,6 +153,7 @@ none
 - especially sanitization for the methods of classes Oracle.DataAccess.Client.OracleParameter and/or Oracle.DataAccess.Client.OracleParameterCollection, not yet defined. See [SECANA-66](https://jira.castsoftware.com/browse/SECANA-66). 
 - define also CRUD methods for `Network.readDatabase`, to favor Second order injection set of QRs.   
 - methods other than data access should be defined as collection, in order to favor DF engine not to stop on undefined methods (DF inside .NET Analyzer does not use pass-through mode).    
+- Study the support of the different driver types : ODP.NET Core; ODP.NET, Managed Driver and ODP.NET, Unmanaged Driver.
    
 <a name="RNs"></a>
 ## Release Notes
